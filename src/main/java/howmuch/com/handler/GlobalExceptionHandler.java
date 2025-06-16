@@ -79,6 +79,16 @@ public class GlobalExceptionHandler {
 		return handleException(ex.getMessage(), ErrorCode.SESSION_EXPIRED);
     }
 	
+	@ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ApiResponse<Void>> handleAuthenticationException(AuthenticationException ex) {
+		return handleException(ex.getMessage(), ErrorCode.UNAUTHORIZED);
+    }
+	
+	@ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ApiResponse<Void>> handleAuthenticationException(AccessDeniedException ex) {
+		return handleException(ex.getMessage(), ErrorCode.ACCESS_DENIED);
+    }
+	
 	@ExceptionHandler(DataAccessException.class)
 	public ResponseEntity<ApiResponse<Void>> handleDataAccessException(DataAccessException ex) {
 		return handleException(ex.getMessage(), ErrorCode.DB_ERROR);

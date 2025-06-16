@@ -37,71 +37,51 @@ public class SourceController {
 	@PreAuthorize("hasRole('USER')")
     public ResponseEntity<ApiResponse<List<SourceDTO>>> GetAllSource(@AuthenticationPrincipal UserDetails userDetails) {
 		ApiResponse<List<SourceDTO>> response;
-		if (userDetails.getUsername() == null) {
-			throw new SessionAuthenticationException("먼저 로그인하여 주세요.");
-		} else {
-			List<SourceDTO> source = sourceService.getAllSource(userDetails.getUsername());
-			response = new ApiResponse<>(HttpStatus.OK.value(), "Get Source Success", source, null);
-			return ResponseEntity.ok(response);
-		}   
+		List<SourceDTO> source = sourceService.getAllSource(userDetails.getUsername());
+		response = new ApiResponse<>(HttpStatus.OK.value(), "Get Source Success", source, null);
+		return ResponseEntity.ok(response);
     }
 	
 	@GetMapping("/getallsourcerecipeingredients")
 	@PreAuthorize("hasRole('USER')")
     public ResponseEntity<ApiResponse<List<SourceRecipeDTO>>> GetAllSourceRecipe(@RequestParam("SourceKey") String sourceKey, @AuthenticationPrincipal UserDetails userDetails) {
 		ApiResponse<List<SourceRecipeDTO>> response;
-		if (userDetails.getUsername() == null) {
-			throw new SessionAuthenticationException("먼저 로그인하여 주세요.");
-		} else {
-			List<SourceRecipeDTO> sourceRecipes = sourceService.allSourceRecipeByUserIdSourceKey(userDetails.getUsername(), sourceKey);
-			response = new ApiResponse<>(HttpStatus.OK.value(), "Get Source Recipe Success", sourceRecipes, null);
-			return ResponseEntity.ok(response);
-		}   
+		List<SourceRecipeDTO> sourceRecipes = sourceService.allSourceRecipeByUserIdSourceKey(userDetails.getUsername(), sourceKey);
+		response = new ApiResponse<>(HttpStatus.OK.value(), "Get Source Recipe Success", sourceRecipes, null);
+		return ResponseEntity.ok(response);
     }
 	@PostMapping("/modifysoruce")
+	@PreAuthorize("hasRole('USER')")
     public ResponseEntity<ApiResponse<Void>> ModifyUnit(@RequestBody @Valid SourceVO sourceVO, @AuthenticationPrincipal UserDetails userDetails) {
 		ApiResponse<Void> response;
-		if (userDetails.getUsername() == null) {
-			throw new SessionAuthenticationException("먼저 로그인하여 주세요.");
-		} else {
-			sourceService.modify(userDetails.getUsername(), sourceVO);
-			response = new ApiResponse<>(HttpStatus.OK.value(), "Modify Source Success", null, null);
-			return ResponseEntity.ok(response);
-		}
+		sourceService.modify(userDetails.getUsername(), sourceVO);
+		response = new ApiResponse<>(HttpStatus.OK.value(), "Modify Source Success", null, null);
+		return ResponseEntity.ok(response);
     }
 	
 	@PostMapping("/addsoruce")
+	@PreAuthorize("hasRole('USER')")
     public ResponseEntity<ApiResponse<Void>> AddUnit(@RequestBody @Valid SourceVO sourceVO, @AuthenticationPrincipal UserDetails userDetails) {
 		ApiResponse<Void> response;
-		if (userDetails.getUsername() == null) {
-			throw new SessionAuthenticationException("먼저 로그인하여 주세요.");
-		} else {
-			sourceService.save(userDetails.getUsername(), sourceVO);
-			response = new ApiResponse<>(HttpStatus.OK.value(), "Add Source Success", null, null);
-			return ResponseEntity.ok(response);
-		}
+		sourceService.save(userDetails.getUsername(), sourceVO);
+		response = new ApiResponse<>(HttpStatus.OK.value(), "Add Source Success", null, null);
+		return ResponseEntity.ok(response);
     }
 	@PostMapping("/modifysorucerecipe")
+	@PreAuthorize("hasRole('USER')")
     public ResponseEntity<ApiResponse<Void>> ModifyUnit(@RequestBody @Valid SourceRecipeVO sourceRecipeVO, @AuthenticationPrincipal UserDetails userDetails) {
 		ApiResponse<Void> response;
-		if (userDetails.getUsername() == null) {
-			throw new SessionAuthenticationException("먼저 로그인하여 주세요.");
-		} else {
-			sourceService.modifySourceRecipe(userDetails.getUsername(), sourceRecipeVO);
-			response = new ApiResponse<>(HttpStatus.OK.value(), "Modify Source Recipe Success", null, null);
-			return ResponseEntity.ok(response);
-		}   
+		sourceService.modifySourceRecipe(userDetails.getUsername(), sourceRecipeVO);
+		response = new ApiResponse<>(HttpStatus.OK.value(), "Modify Source Recipe Success", null, null);
+		return ResponseEntity.ok(response);
     }
 	
 	@PostMapping("/addsorucerecipe")
+	@PreAuthorize("hasRole('USER')")
     public ResponseEntity<ApiResponse<Void>> AddUnit(@RequestBody @Valid SourceRecipeVO sourceRecipeVO, @AuthenticationPrincipal UserDetails userDetails) {
 		ApiResponse<Void> response;
-		if (userDetails.getUsername() == null) {
-			throw new SessionAuthenticationException("먼저 로그인하여 주세요.");
-		} else {
-			sourceService.saveSourceRecipe(userDetails.getUsername(), sourceRecipeVO);
-			response = new ApiResponse<>(HttpStatus.OK.value(), "Add Source Recipe Success", null, null);
-			return ResponseEntity.ok(response);
-		}    
+		sourceService.saveSourceRecipe(userDetails.getUsername(), sourceRecipeVO);
+		response = new ApiResponse<>(HttpStatus.OK.value(), "Add Source Recipe Success", null, null);
+		return ResponseEntity.ok(response);    
     }	
 }

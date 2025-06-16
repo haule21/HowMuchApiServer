@@ -100,6 +100,7 @@ public class MainController {
     }
     
     @PostMapping("/modifyuser")
+    @PreAuthorize("hasRole('USER')")
     public ResponseEntity<ApiResponse<Void>> modifyUser(@RequestBody @Valid RegisterVO registerVO, @AuthenticationPrincipal UserDetails userDetails) {
     	ApiResponse<Void> response;
     	loginService.modifyUser(userDetails.getUsername(), registerVO.getPassword(), registerVO.getName(), registerVO.getEmail());
@@ -185,6 +186,7 @@ public class MainController {
     }
     
     @PostMapping("/deleteaccount")
+    @PreAuthorize("hasRole('USER')")
     public ResponseEntity<ApiResponse<Void>> deleteUser(@AuthenticationPrincipal UserDetails userDetails, Authentication authentication, HttpServletRequest request, HttpServletResponse res) {
     	ApiResponse<Void> response;
     	if (accountService.DeleteUser(userDetails.getUsername()) > 0) {

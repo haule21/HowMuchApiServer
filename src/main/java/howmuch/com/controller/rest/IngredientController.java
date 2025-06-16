@@ -35,36 +35,26 @@ public class IngredientController {
 	@PreAuthorize("hasRole('USER')")
     public ResponseEntity<ApiResponse<List<IngredientDTO>>> GetAllIngredient(@AuthenticationPrincipal UserDetails userDetails) {
 		ApiResponse<List<IngredientDTO>> response;
-		if (userDetails.getUsername() == null) {
-			throw new SessionAuthenticationException("먼저 로그인하여 주세요.");
-		} else {
-			List<IngredientDTO> ingredients = ingredientService.getAllIngredient(userDetails.getUsername());
-	        response = new ApiResponse<>(HttpStatus.OK.value(), "Get Ingredients Success", ingredients, null);
-	        return ResponseEntity.ok(response);
-		}   
+		List<IngredientDTO> ingredients = ingredientService.getAllIngredient(userDetails.getUsername());
+        response = new ApiResponse<>(HttpStatus.OK.value(), "Get Ingredients Success", ingredients, null);
+        return ResponseEntity.ok(response);
     }
 	
 	@PostMapping("/modifyingredient")
+	@PreAuthorize("hasRole('USER')")
     public ResponseEntity<ApiResponse<Void>> ModifyUnit(@RequestBody @Valid IngredientVO ingredientVO, @AuthenticationPrincipal UserDetails userDetails) {
 		ApiResponse<Void> response;
-		if (userDetails.getUsername() == null) {
-			throw new SessionAuthenticationException("먼저 로그인하여 주세요.");
-		} else {
-			ingredientService.modifyIngredient(userDetails.getUsername(), ingredientVO);
-			response = new ApiResponse<>(HttpStatus.OK.value(), "Modify Ingredients Success", null, null);
-			return ResponseEntity.ok(response);
-		}   
+		ingredientService.modifyIngredient(userDetails.getUsername(), ingredientVO);
+		response = new ApiResponse<>(HttpStatus.OK.value(), "Modify Ingredients Success", null, null);
+		return ResponseEntity.ok(response);
     }
 	
 	@PostMapping("/addingredient")
+	@PreAuthorize("hasRole('USER')")
     public ResponseEntity<ApiResponse<Void>> AddUnit(@RequestBody @Valid IngredientVO ingredientVO, @AuthenticationPrincipal UserDetails userDetails) {
 		ApiResponse<Void> response;
-		if (userDetails.getUsername() == null) {
-			throw new SessionAuthenticationException("먼저 로그인하여 주세요.");
-		} else {
-			ingredientService.addIngredient(userDetails.getUsername(), ingredientVO);
-			response = new ApiResponse<>(HttpStatus.OK.value(), "Add Ingredients Success", null, null);
-			return ResponseEntity.ok(response);
-		}   
+		ingredientService.addIngredient(userDetails.getUsername(), ingredientVO);
+		response = new ApiResponse<>(HttpStatus.OK.value(), "Add Ingredients Success", null, null);
+		return ResponseEntity.ok(response);   
     }	
 }

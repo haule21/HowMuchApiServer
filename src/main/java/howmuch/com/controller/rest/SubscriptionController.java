@@ -29,6 +29,7 @@ public class SubscriptionController {
 	}
 
     @PostMapping("/check/android")
+    @PreAuthorize("hasRole('USER')")
     public Map<String, Object> checkSubscriptionStatus(@RequestBody SubscriptionDTO request) throws IOException {
         return googlePlayService.isSubscriptionActive(
                 request.getPackageName(),
@@ -38,6 +39,7 @@ public class SubscriptionController {
     }
     
     @PostMapping("/check/ios")
+    @PreAuthorize("hasRole('USER')")
     public Map<String, Object> checkAppleSubscription(@RequestBody AppleInAppPurchaseRequest receiptData) throws IOException, InterruptedException {
         return appleReceiptService.verifyReceipt(receiptData);
     }
